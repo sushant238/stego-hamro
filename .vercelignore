@@ -1,0 +1,10 @@
+.venv/
+storage/
+__pycache__/
+*.pyc
+*.db
+.DS_Store
+*.log
+scratch/
+test_assets/
+

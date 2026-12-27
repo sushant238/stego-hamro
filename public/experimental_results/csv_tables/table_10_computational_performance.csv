@@ -1,0 +1,15 @@
+Operational Step / Metric,Measured Value,Unit,Profiling Method
+Input Cover Image Dimensions,512x512x3,Pixels,Array Metadata
+Input Audio Sample Size,129.24,KB,Binary Stream Length
+Total Embedded Payload Size,10.83,KB,Byte Counter
+AES-256 Encryption Time,0.065,ms,time.perf_counter()
+AES-256 Decryption Time,0.000,ms,time.perf_counter()
+ECC Encoding Time (RS Medium),3.984,ms,time.perf_counter()
+ECC Decoding Time (RS Medium),10.751,ms,time.perf_counter()
+AI Inference Time (Variance/Masking),11.783,ms,time.perf_counter()
+Carrier Image Embedding Time,175.767,ms,time.perf_counter()
+Carrier Image Extraction Time,120.598,ms,time.perf_counter()
+Total Multimodal Decoding Time,131.425,ms,time.perf_counter()
+Peak Working Memory Consumption,21.45,MB,tracemalloc
+Throughput Efficiency,33.50,KB/s,Payload / Total Time
+Total End-to-End Execution Time,323.246,ms,time.perf_counter()

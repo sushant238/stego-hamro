@@ -1,0 +1,5 @@
+Recovery Scheme,High-Priority Recovery Accuracy (%),Low-Priority Recovery Accuracy (%),Overall Recovery Accuracy (%),Recovery Time (ms),BER,Successful Decoding Rate (%)
+Equal-Priority,97.37,97.93,97.65,23.77,0.02348,100.0
+Image-Priority,99.45,96.42,97.94,38.66,0.02064,100.0
+Audio-Priority,99.74,97.51,98.63,43.4,0.01373,100.0
+Proposed Priority-Aware,99.05,97.89,98.47,48.96,0.01529,100.0

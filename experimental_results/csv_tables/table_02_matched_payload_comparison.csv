@@ -1,0 +1,10 @@
+Method,Payload Type,Total Payload Capacity (KB),Embedding Rate (bpp),PSNR (dB),SSIM,Audio SNR (dB),Payload Recovery Accuracy (%),Encoding Time (ms),Decoding Time (ms)
+Standard Spatial LSB,Image-Only,8.0,0.25,58.18,1.0,N/A (Image),100.0,13.21,16.39
+DCT-Based Steganography,Image-Only,8.0,0.25,55.91,0.9999,N/A (Image),12.19,61.6,32.11
+Proposed AI Multimodal (Ours),Image-Only,8.0,0.25,59.21,1.0,N/A (Image),100.0,48.95,46.89
+Standard Spatial LSB,Audio-Only,8.0,0.25,57.69,1.0,N/A (Image),100.0,13.4,16.86
+DCT-Based Steganography,Audio-Only,8.0,0.25,55.91,0.9999,0.0,12.36,56.41,31.55
+Proposed AI Multimodal (Ours),Audio-Only,8.0,0.25,59.06,1.0,N/A (Image),100.0,48.15,45.26
+Standard Spatial LSB,Combined Image-Audio,8.0,0.25,57.9,1.0,N/A (Image),100.0,13.09,16.66
+DCT-Based Steganography,Combined Image-Audio,8.0,0.25,55.91,0.9999,0.0,12.19,54.64,31.49
+Proposed AI Multimodal (Ours),Combined Image-Audio,8.0,0.25,59.14,1.0,N/A (Image),100.0,45.47,46.27

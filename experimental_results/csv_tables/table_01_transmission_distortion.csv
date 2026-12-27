@@ -1,0 +1,10 @@
+Transmission Condition,Noise Level,PSNR (dB),SSIM,BER,Payload Recovery (%),Successful Decoding Rate (%)
+Lossless,None (Identity),56.13,0.9999,0.0,100.0,100.0
+Gaussian Noise (σ=0.005),σ = 0.005,44.88,0.9994,0.50043,49.96,50.0
+Gaussian Noise (σ=0.01),σ = 0.010,39.69,0.9978,0.50094,49.91,49.9
+Salt & Pepper (p=0.005),p = 0.005,28.65,0.9431,0.49618,50.38,50.4
+JPEG Compression (Q=90),Q = 90,38.27,0.9977,0.50083,49.92,49.9
+JPEG Compression (Q=75),Q = 75,37.63,0.997,0.50016,49.98,50.0
+Resizing (0.9x),scale = 0.90x,41.43,0.9985,0.50007,49.99,50.0
+Cropping (5%),crop = 5.0%,28.84,0.9457,0.49608,50.39,50.4
+Combined Distortions,Gauss σ=0.005 + JPEG Q=90,37.98,0.9974,0.50056,49.94,49.9

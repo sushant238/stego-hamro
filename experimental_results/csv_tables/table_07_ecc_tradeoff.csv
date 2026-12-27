@@ -1,0 +1,5 @@
+ECC Configuration,Original Payload Size (Bytes),ECC Encoded Payload Size (Bytes),Redundancy Overhead (%),Code Rate (k/n),Error Correction Capability (Symbols/Block),BER Before Correction,BER After Correction,Successful Payload Recovery (%),Encoding Time (ms),Decoding Time (ms)
+NONE,1024,1024,0.0,1.0,0,0.02087,0.02087,97.91,0.0,0.0
+LOW,1024,1184,14.3,0.875,2,0.01921,0.02495,97.5,0.5,1.42
+MEDIUM,1024,1376,33.3,0.75,4,0.02008,0.01489,98.51,0.77,3.38
+HIGH,1024,2080,100.0,0.5,8,0.02019,0.00244,99.76,1.39,11.49

@@ -1,0 +1,10 @@
+Transmission Distortion,Original Payload Size (KB),Recovered Payload Size (KB),Image Recovery (%),Audio Recovery (%),BER,PSNR (dB),SSIM,Audio SNR (dB),Decoding Success Rate (%)
+Lossless,10.76,10.76,52.77,100.0,0.0,59.09,1.0,99.9,76.4
+Gaussian Noise (σ=0.005),10.76,10.76,52.77,50.21,0.49997,45.05,0.9994,0.0,51.5
+Gaussian Noise (σ=0.01),10.76,10.76,52.77,50.21,0.4985,39.73,0.9978,0.0,51.5
+Salt & Pepper (p=0.005),10.76,10.76,52.77,50.21,0.49707,28.56,0.942,0.0,51.5
+JPEG Compression (Q=90),10.76,10.76,52.77,50.21,0.50081,38.28,0.9977,0.0,51.5
+JPEG Compression (Q=75),10.76,10.76,52.77,50.21,0.50023,37.64,0.997,0.0,51.5
+Resizing (0.9x),10.76,10.76,52.77,50.21,0.50099,41.45,0.9985,0.0,51.5
+Cropping (5%),10.76,10.76,52.77,50.21,0.49389,28.84,0.9457,0.0,51.5
+Combined Distortions,10.76,10.76,52.77,50.21,0.50064,37.99,0.9974,0.0,51.5

@@ -1,0 +1,7 @@
+System Configuration,PSNR (dB),SSIM,BER,Payload Recovery Accuracy (%),Audio SNR (dB),Encoding Time (ms),Decoding Time (ms),Detection Accuracy (%)
+Complete Proposed System,62.03,1.0,0.49696,50.3,0.0,32.69,23.44,50.0
+Without AI-Based Embedding,61.25,1.0,0.45806,54.19,0.0,18.9,10.07,38.4
+Without ECC Protection,63.26,1.0,0.49955,50.05,0.0,28.12,21.27,50.0
+Without AES Encryption,62.05,1.0,0.50412,49.59,0.0,35.74,26.66,50.0
+Without Priority Recovery,62.73,1.0,0.49514,50.49,0.0,32.62,24.43,50.0
+Without Optimization Module,62.47,1.0,0.46505,53.49,0.0,13.67,7.69,36.2

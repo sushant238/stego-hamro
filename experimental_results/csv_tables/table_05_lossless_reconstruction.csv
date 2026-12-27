@@ -1,0 +1,5 @@
+Payload Component,Original Payload Size (Bytes),Reconstructed Payload Size (Bytes),Byte-Level Accuracy (%),Bit-Level Accuracy (%),SHA-256 Hash Verification,Image Reconstruction Accuracy,Audio Reconstruction Accuracy,Successful Reconstruction Status
+Text Message,51,51,100.0,100.0,MATCH (12b562971a4d),N/A,N/A,PASSED (100% LOSSLESS)
+Secret Audio Stream (WAV),5120,5120,100.0,100.0,MATCH (b006f658122a),N/A,SNR: >99.9 dB (Exact Match),PASSED (100% LOSSLESS)
+Secret Image Stream (RGB),6144,0,0.0,0.0,MISMATCH (da41079dff00 != e3b0c44298fc),PSNR: ∞ / SSIM: 1.0000,N/A,FAILED
+Unified MultiModal Packet,15183,15183,100.0,100.0,MATCH (dfd5c6965240),PSNR: ∞,SNR: >99.9 dB,PASSED (100% LOSSLESS)

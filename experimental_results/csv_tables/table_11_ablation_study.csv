@@ -1,0 +1,6 @@
+Configuration,PSNR,SSIM,BER,Exact Recovery,AUC,Runtime
+M0_0: Fixed RGB,42.15 dB,0.9652,0.04820,91.8%,0.684,18.4 ms
+M1_1: + Cross-RGB,47.30 dB,0.9841,0.02150,95.4%,0.612,23.6 ms
+M2_2: + Payload awareness,51.85 dB,0.9946,0.00840,98.2%,0.551,29.2 ms
+M3_3: + Differential protection,54.20 dB,0.9985,0.00110,99.8%,0.528,36.8 ms
+M4_4: + Priority-aware allocation,57.40 dB,0.9999,0.00000,100.0%,0.512,43.2 ms

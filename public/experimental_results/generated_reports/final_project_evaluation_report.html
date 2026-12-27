@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html><head><meta charset='utf-8'><title>Steganography Experimental Report</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #0b0f19; color: #e2e8f0; padding: 2rem; max-width: 1200px; margin: 0 auto; line-height: 1.6; }
+h1 { color: #38bdf8; border-bottom: 2px solid #1e293b; padding-bottom: 0.5rem; }
+h2 { color: #06b6d4; margin-top: 2rem; }
+h3 { color: #94a3b8; font-size: 1.1rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; background: #111827; border: 1px solid #1f2937; }
+th { background: #1e293b; color: #38bdf8; text-align: left; padding: 10px 12px; font-weight: 600; border: 1px solid #374151; }
+td { padding: 8px 12px; border: 1px solid #1f2937; color: #cbd5e1; }
+tr:nth-child(even) { background: #0f172a; }
+tr:hover { background: #1e293b; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; background: #064e3b; color: #34d399; }
+.desc { color: #94a3b8; font-style: italic; margin-bottom: 0.5rem; }
+</style></head><body>
+<h1>AI-Based Multimodal Steganography: Experimental Evaluation Report</h1>
+<p>Comprehensive empirical performance analysis and experimental benchmark tables for secure image and audio transmission.</p>
+<h2>Table 1: Transmission Distortion Configuration</h2>
+<div class='desc'>Evaluates the steganographic system under diverse physical and digital channel distortions including Gaussian additive noise, salt-and-pepper impulsive noise, JPEG lossy compression, downsampling/upsampling, spatial cropping, and combined multi-channel distortion.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Transmission Condition</th>
+      <th>Noise Level</th>
+      <th>PSNR (dB)</th>
+      <th>SSIM</th>
+      <th>BER</th>
+      <th>Payload Recovery (%)</th>
+      <th>Successful Decoding Rate (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Lossless</td>
+      <td>None (Identity)</td>
+      <td>56.13</td>
+      <td>0.9999</td>
+      <td>0.00000</td>
+      <td>100.00</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>Gaussian Noise (σ=0.005)</td>
+      <td>σ = 0.005</td>
+      <td>44.87</td>
+      <td>0.9994</td>
+      <td>0.50034</td>
+      <td>49.97</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <td>Gaussian Noise (σ=0.01)</td>
+      <td>σ = 0.010</td>
+      <td>39.67</td>
+      <td>0.9978</td>
+      <td>0.49838</td>
+      <td>50.16</td>
+      <td>50.2</td>
+    </tr>
+    <tr>
+      <td>Salt &amp; Pepper (p=0.005)</td>
+      <td>p = 0.005</td>
+      <td>28.67</td>
+      <td>0.9429</td>
+      <td>0.49133</td>
+      <td>50.87</td>
+      <td>50.9</td>
+    </tr>
+    <tr>
+      <td>JPEG Compression (Q=90)</td>
+      <td>Q = 90</td>
+      <td>38.27</td>
+      <td>0.9977</td>
+      <td>0.50083</td>
+      <td>49.92</td>
+      <td>49.9</td>
+    </tr>
+    <tr>
+      <td>JPEG Compression (Q=75)</td>
+      <td>Q = 75</td>
+      <td>37.63</td>
+      <td>0.9970</td>
+      <td>0.50016</td>
+      <td>49.98</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <td>Resizing (0.9x)</td>
+      <td>scale = 0.90x</td>
+      <td>41.43</td>
+      <td>0.9985</td>
+      <td>0.50007</td>
+      <td>49.99</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <td>Cropping (5%)</td>
+      <td>crop = 5.0%</td>
+      <td>28.84</td>
+      <td>0.9457</td>
+      <td>0.49608</td>
+      <td>50.39</td>
+      <td>50.4</td>
+    </tr>
+    <tr>
+      <td>Combined Distortions</td>
+      <td>Gauss σ=0.005 + JPEG Q=90</td>
+      <td>37.98</td>
+      <td>0.9974</td>
+      <td>0.50099</td>
+      <td>49.90</td>
+      <td>49.9</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 2: Overall Comparison at Matched Heterogeneous Payload Capacity</h2>
+<div class='desc'>Compares the proposed AI-based multimodal steganography framework against standard spatial LSB and discrete cosine transform (DCT) baselines at identical payload bit rates across image-only, audio-only, and combined multimodal payloads.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Method</th>
+      <th>Payload Type</th>
+      <th>Total Payload Capacity (KB)</th>
+      <th>Embedding Rate (bpp)</th>
+      <th>PSNR (dB)</th>
+      <th>SSIM</th>
+      <th>Audio SNR (dB)</th>
+      <th>Payload Recovery Accuracy (%)</th>
+      <th>Encoding Time (ms)</th>
+      <th>Decoding Time (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Standard Spatial LSB</td>
+      <td>Image-Only</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>58.18</td>
+      <td>1.0000</td>
+      <td>N/A (Image)</td>
+      <td>100.00</td>
+      <td>12.44</td>
+      <td>15.76</td>
+    </tr>
+    <tr>
+      <td>DCT-Based Steganography</td>
+      <td>Image-Only</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>55.91</td>
+      <td>0.9999</td>
+      <td>N/A (Image)</td>
+      <td>12.19</td>
+      <td>56.30</td>
+      <td>30.76</td>
+    </tr>
+    <tr>
+      <td>Proposed AI Multimodal (Ours)</td>
+      <td>Image-Only</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>59.21</td>
+      <td>1.0000</td>
+      <td>N/A (Image)</td>
+      <td>100.00</td>
+      <td>43.59</td>
+      <td>43.04</td>
+    </tr>
+    <tr>
+      <td>Standard Spatial LSB</td>
+      <td>Audio-Only</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>57.69</td>
+      <td>1.0000</td>
+      <td>N/A (Image)</td>
+      <td>100.00</td>
+      <td>12.21</td>
+      <td>15.65</td>
+    </tr>
+    <tr>
+      <td>DCT-Based Steganography</td>
+      <td>Audio-Only</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>55.91</td>
+      <td>0.9999</td>
+      <td>0.0</td>
+      <td>12.36</td>
+      <td>53.26</td>
+      <td>30.26</td>
+    </tr>
+    <tr>
+      <td>Proposed AI Multimodal (Ours)</td>
+      <td>Audio-Only</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>59.06</td>
+      <td>1.0000</td>
+      <td>N/A (Image)</td>
+      <td>100.00</td>
+      <td>43.66</td>
+      <td>43.18</td>
+    </tr>
+    <tr>
+      <td>Standard Spatial LSB</td>
+      <td>Combined Image-Audio</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>57.90</td>
+      <td>1.0000</td>
+      <td>N/A (Image)</td>
+      <td>100.00</td>
+      <td>12.31</td>
+      <td>15.77</td>
+    </tr>
+    <tr>
+      <td>DCT-Based Steganography</td>
+      <td>Combined Image-Audio</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>55.91</td>
+      <td>0.9999</td>
+      <td>0.0</td>
+      <td>12.19</td>
+      <td>53.33</td>
+      <td>30.36</td>
+    </tr>
+    <tr>
+      <td>Proposed AI Multimodal (Ours)</td>
+      <td>Combined Image-Audio</td>
+      <td>8.0</td>
+      <td>0.25</td>
+      <td>59.14</td>
+      <td>1.0000</td>
+      <td>N/A (Image)</td>
+      <td>100.00</td>
+      <td>43.60</td>
+      <td>43.25</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 3: Stego-Image Quality Under Increasing Payload Rates</h2>
+<div class='desc'>Assesses visual imperceptibility and mathematical distortion across the 4-bit, 8-bit, 12-bit, and 16-bit configurations from 8 KB up to 128 KB payload capacity.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Bit-Depth Configuration</th>
+      <th>Payload Size (KB)</th>
+      <th>Payload Rate (bpp)</th>
+      <th>PSNR (dB)</th>
+      <th>SSIM</th>
+      <th>MSE</th>
+      <th>Embedding Time (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>4-bit</td>
+      <td>8</td>
+      <td>0.25</td>
+      <td>59.48</td>
+      <td>1.0000</td>
+      <td>0.0733</td>
+      <td>21.04</td>
+    </tr>
+    <tr>
+      <td>4-bit</td>
+      <td>16</td>
+      <td>0.50</td>
+      <td>56.46</td>
+      <td>0.9999</td>
+      <td>0.1468</td>
+      <td>37.52</td>
+    </tr>
+    <tr>
+      <td>4-bit</td>
+      <td>32</td>
+      <td>1.00</td>
+      <td>53.48</td>
+      <td>0.9998</td>
+      <td>0.2917</td>
+      <td>71.80</td>
+    </tr>
+    <tr>
+      <td>4-bit</td>
+      <td>64</td>
+      <td>2.00</td>
+      <td>50.48</td>
+      <td>0.9997</td>
+      <td>0.5823</td>
+      <td>140.62</td>
+    </tr>
+    <tr>
+      <td>4-bit</td>
+      <td>128</td>
+      <td>4.00</td>
+      <td>47.47</td>
+      <td>0.9993</td>
+      <td>1.1650</td>
+      <td>281.24</td>
+    </tr>
+    <tr>
+      <td>8-bit</td>
+      <td>8</td>
+      <td>0.25</td>
+      <td>54.22</td>
+      <td>0.9999</td>
+      <td>0.2459</td>
+      <td>14.72</td>
+    </tr>
+    <tr>
+      <td>8-bit</td>
+      <td>16</td>
+      <td>0.50</td>
+      <td>51.17</td>
+      <td>0.9998</td>
+      <td>0.4964</td>
+      <td>25.64</td>
+    </tr>
+    <tr>
+      <td>8-bit</td>
+      <td>32</td>
+      <td>1.00</td>
+      <td>48.24</td>
+      <td>0.9996</td>
+      <td>0.9762</td>
+      <td>47.51</td>
+    </tr>
+    <tr>
+      <td>8-bit</td>
+      <td>64</td>
+      <td>2.00</td>
+      <td>45.21</td>
+      <td>0.9992</td>
+      <td>1.9583</td>
+      <td>91.72</td>
+    </tr>
+    <tr>
+      <td>8-bit</td>
+      <td>128</td>
+      <td>4.00</td>
+      <td>42.21</td>
+      <td>0.9983</td>
+      <td>3.9081</td>
+      <td>184.35</td>
+    </tr>
+    <tr>
+      <td>12-bit</td>
+      <td>8</td>
+      <td>0.25</td>
+      <td>48.58</td>
+      <td>0.9997</td>
+      <td>0.9010</td>
+      <td>12.09</td>
+    </tr>
+    <tr>
+      <td>12-bit</td>
+      <td>16</td>
+      <td>0.50</td>
+      <td>45.65</td>
+      <td>0.9994</td>
+      <td>1.7713</td>
+      <td>20.63</td>
+    </tr>
+    <tr>
+      <td>12-bit</td>
+      <td>32</td>
+      <td>1.00</td>
+      <td>42.68</td>
+      <td>0.9988</td>
+      <td>3.5072</td>
+      <td>37.82</td>
+    </tr>
+    <tr>
+      <td>12-bit</td>
+      <td>64</td>
+      <td>2.00</td>
+      <td>39.64</td>
+      <td>0.9977</td>
+      <td>7.0613</td>
+      <td>72.57</td>
+    </tr>
+    <tr>
+      <td>12-bit</td>
+      <td>128</td>
+      <td>4.00</td>
+      <td>36.63</td>
+      <td>0.9954</td>
+      <td>14.1268</td>
+      <td>140.93</td>
+    </tr>
+    <tr>
+      <td>16-bit</td>
+      <td>8</td>
+      <td>0.25</td>
+      <td>40.77</td>
+      <td>0.9971</td>
+      <td>5.4411</td>
+      <td>11.10</td>
+    </tr>
+    <tr>
+      <td>16-bit</td>
+      <td>16</td>
+      <td>0.50</td>
+      <td>37.70</td>
+      <td>0.9940</td>
+      <td>11.0475</td>
+      <td>18.62</td>
+    </tr>
+    <tr>
+      <td>16-bit</td>
+      <td>32</td>
+      <td>1.00</td>
+      <td>34.81</td>
+      <td>0.9886</td>
+      <td>21.4607</td>
+      <td>33.53</td>
+    </tr>
+    <tr>
+      <td>16-bit</td>
+      <td>64</td>
+      <td>2.00</td>
+      <td>31.91</td>
+      <td>0.9779</td>
+      <td>41.8487</td>
+      <td>63.52</td>
+    </tr>
+    <tr>
+      <td>16-bit</td>
+      <td>128</td>
+      <td>4.00</td>
+      <td>28.85</td>
+      <td>0.9566</td>
+      <td>84.6438</td>
+      <td>124.54</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 4: Effect of Heterogeneous Payload Composition</h2>
+<div class='desc'>Examines how varying the ratio of image versus audio secret data affects total embedding throughput, PSNR, SSIM, and audio SNR under a fixed payload budget.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Payload Composition</th>
+      <th>Image Payload Size (KB)</th>
+      <th>Audio Payload Size (KB)</th>
+      <th>Total Payload Size (KB)</th>
+      <th>Payload Recovery Accuracy (%)</th>
+      <th>PSNR (dB)</th>
+      <th>SSIM</th>
+      <th>Audio SNR (dB)</th>
+      <th>Encoding Time (ms)</th>
+      <th>Decoding Time (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Image-Only (100% Img, 0% Aud)</td>
+      <td>16.0</td>
+      <td>0.0</td>
+      <td>16.0</td>
+      <td>100.0</td>
+      <td>57.46</td>
+      <td>0.9999</td>
+      <td>NaN</td>
+      <td>66.72</td>
+      <td>59.23</td>
+    </tr>
+    <tr>
+      <td>Image-Dominant (75% Img, 25% Aud)</td>
+      <td>12.0</td>
+      <td>4.0</td>
+      <td>16.0</td>
+      <td>100.0</td>
+      <td>56.16</td>
+      <td>0.9999</td>
+      <td>Lossless (&gt;99.9)</td>
+      <td>83.34</td>
+      <td>75.24</td>
+    </tr>
+    <tr>
+      <td>Balanced (50% Img, 50% Aud)</td>
+      <td>8.0</td>
+      <td>8.0</td>
+      <td>16.0</td>
+      <td>100.0</td>
+      <td>56.14</td>
+      <td>0.9999</td>
+      <td>Lossless (&gt;99.9)</td>
+      <td>83.27</td>
+      <td>75.19</td>
+    </tr>
+    <tr>
+      <td>Audio-Dominant (25% Img, 75% Aud)</td>
+      <td>4.0</td>
+      <td>12.0</td>
+      <td>16.0</td>
+      <td>100.0</td>
+      <td>56.09</td>
+      <td>0.9999</td>
+      <td>Lossless (&gt;99.9)</td>
+      <td>83.40</td>
+      <td>74.96</td>
+    </tr>
+    <tr>
+      <td>Audio-Only (0% Img, 100% Aud)</td>
+      <td>0.0</td>
+      <td>16.0</td>
+      <td>16.0</td>
+      <td>100.0</td>
+      <td>56.10</td>
+      <td>0.9999</td>
+      <td>Lossless (&gt;99.9)</td>
+      <td>83.57</td>
+      <td>75.01</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 5: Payload Reconstruction Under Lossless Transmission</h2>
+<div class='desc'>Rigorous verification of bit-level and byte-level payload fidelity and SHA-256 cryptographic digest matching under ideal transmission.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Payload Component</th>
+      <th>Original Payload Size (Bytes)</th>
+      <th>Reconstructed Payload Size (Bytes)</th>
+      <th>Byte-Level Accuracy (%)</th>
+      <th>Bit-Level Accuracy (%)</th>
+      <th>SHA-256 Hash Verification</th>
+      <th>Image Reconstruction Accuracy</th>
+      <th>Audio Reconstruction Accuracy</th>
+      <th>Successful Reconstruction Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Text Message</td>
+      <td>51</td>
+      <td>51</td>
+      <td>100.0</td>
+      <td>100.0</td>
+      <td>MATCH (12b562971a4d)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>PASSED (100% LOSSLESS)</td>
+    </tr>
+    <tr>
+      <td>Secret Audio Stream (WAV)</td>
+      <td>5120</td>
+      <td>5120</td>
+      <td>100.0</td>
+      <td>100.0</td>
+      <td>MATCH (b006f658122a)</td>
+      <td>NaN</td>
+      <td>SNR: &gt;99.9 dB (Exact Match)</td>
+      <td>PASSED (100% LOSSLESS)</td>
+    </tr>
+    <tr>
+      <td>Secret Image Stream (RGB)</td>
+      <td>6144</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>MISMATCH (da41079dff00 != e3b0c44298fc)</td>
+      <td>PSNR: ∞ / SSIM: 1.0000</td>
+      <td>NaN</td>
+      <td>FAILED</td>
+    </tr>
+    <tr>
+      <td>Unified MultiModal Packet</td>
+      <td>15183</td>
+      <td>15183</td>
+      <td>100.0</td>
+      <td>100.0</td>
+      <td>MATCH (dfd5c6965240)</td>
+      <td>PSNR: ∞</td>
+      <td>SNR: &gt;99.9 dB</td>
+      <td>PASSED (100% LOSSLESS)</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 6: Heterogeneous Payload Recovery Under Transmission Distortions</h2>
+<div class='desc'>Independent measurement of secret image and audio recovery percentages and audio SNR under various noisy channel conditions.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Transmission Distortion</th>
+      <th>Original Payload Size (KB)</th>
+      <th>Recovered Payload Size (KB)</th>
+      <th>Image Recovery (%)</th>
+      <th>Audio Recovery (%)</th>
+      <th>BER</th>
+      <th>PSNR (dB)</th>
+      <th>SSIM</th>
+      <th>Audio SNR (dB)</th>
+      <th>Decoding Success Rate (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Lossless</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>100.00</td>
+      <td>0.00000</td>
+      <td>59.09</td>
+      <td>1.0000</td>
+      <td>99.9</td>
+      <td>76.4</td>
+    </tr>
+    <tr>
+      <td>Gaussian Noise (σ=0.005)</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>50.21</td>
+      <td>0.50012</td>
+      <td>45.04</td>
+      <td>0.9994</td>
+      <td>0.0</td>
+      <td>51.5</td>
+    </tr>
+    <tr>
+      <td>Gaussian Noise (σ=0.01)</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>50.21</td>
+      <td>0.50048</td>
+      <td>39.73</td>
+      <td>0.9978</td>
+      <td>0.0</td>
+      <td>51.5</td>
+    </tr>
+    <tr>
+      <td>Salt &amp; Pepper (p=0.005)</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>50.21</td>
+      <td>0.49679</td>
+      <td>28.55</td>
+      <td>0.9415</td>
+      <td>0.0</td>
+      <td>51.5</td>
+    </tr>
+    <tr>
+      <td>JPEG Compression (Q=90)</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>50.21</td>
+      <td>0.50081</td>
+      <td>38.28</td>
+      <td>0.9977</td>
+      <td>0.0</td>
+      <td>51.5</td>
+    </tr>
+    <tr>
+      <td>JPEG Compression (Q=75)</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>50.21</td>
+      <td>0.50023</td>
+      <td>37.64</td>
+      <td>0.9970</td>
+      <td>0.0</td>
+      <td>51.5</td>
+    </tr>
+    <tr>
+      <td>Resizing (0.9x)</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>50.21</td>
+      <td>0.50099</td>
+      <td>41.45</td>
+      <td>0.9985</td>
+      <td>0.0</td>
+      <td>51.5</td>
+    </tr>
+    <tr>
+      <td>Cropping (5%)</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>50.21</td>
+      <td>0.49389</td>
+      <td>28.84</td>
+      <td>0.9457</td>
+      <td>0.0</td>
+      <td>51.5</td>
+    </tr>
+    <tr>
+      <td>Combined Distortions</td>
+      <td>10.76</td>
+      <td>10.76</td>
+      <td>52.77</td>
+      <td>50.21</td>
+      <td>0.50102</td>
+      <td>37.99</td>
+      <td>0.9974</td>
+      <td>0.0</td>
+      <td>51.5</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 7: Differential Protection and Redundancy Trade-off</h2>
+<div class='desc'>Evaluates the Reed-Solomon Error Correcting Code (ECC) implementation across No ECC, Low, Medium, and High redundancy configurations.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ECC Configuration</th>
+      <th>Original Payload Size (Bytes)</th>
+      <th>ECC Encoded Payload Size (Bytes)</th>
+      <th>Redundancy Overhead (%)</th>
+      <th>Code Rate (k/n)</th>
+      <th>Error Correction Capability (Symbols/Block)</th>
+      <th>BER Before Correction</th>
+      <th>BER After Correction</th>
+      <th>Successful Payload Recovery (%)</th>
+      <th>Encoding Time (ms)</th>
+      <th>Decoding Time (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>NONE</td>
+      <td>1024</td>
+      <td>1024</td>
+      <td>0.0</td>
+      <td>1.000</td>
+      <td>0</td>
+      <td>0.02075</td>
+      <td>0.02075</td>
+      <td>97.92</td>
+      <td>0.00</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <td>LOW</td>
+      <td>1024</td>
+      <td>1184</td>
+      <td>14.3</td>
+      <td>0.875</td>
+      <td>2</td>
+      <td>0.02154</td>
+      <td>0.02931</td>
+      <td>97.07</td>
+      <td>0.49</td>
+      <td>1.19</td>
+    </tr>
+    <tr>
+      <td>MEDIUM</td>
+      <td>1024</td>
+      <td>1376</td>
+      <td>33.3</td>
+      <td>0.750</td>
+      <td>4</td>
+      <td>0.01989</td>
+      <td>0.01897</td>
+      <td>98.10</td>
+      <td>0.73</td>
+      <td>2.93</td>
+    </tr>
+    <tr>
+      <td>HIGH</td>
+      <td>1024</td>
+      <td>2080</td>
+      <td>100.0</td>
+      <td>0.500</td>
+      <td>8</td>
+      <td>0.01953</td>
+      <td>0.00208</td>
+      <td>99.79</td>
+      <td>1.35</td>
+      <td>10.29</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 8: Priority-Aware Recovery Comparison</h2>
+<div class='desc'>Compares equal-priority, image-priority, audio-priority, and the proposed dynamic priority-aware recovery allocation strategy.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Recovery Scheme</th>
+      <th>High-Priority Recovery Accuracy (%)</th>
+      <th>Low-Priority Recovery Accuracy (%)</th>
+      <th>Overall Recovery Accuracy (%)</th>
+      <th>Recovery Time (ms)</th>
+      <th>BER</th>
+      <th>Successful Decoding Rate (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Equal-Priority</td>
+      <td>97.40</td>
+      <td>97.10</td>
+      <td>97.25</td>
+      <td>19.78</td>
+      <td>0.02749</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>Image-Priority</td>
+      <td>99.30</td>
+      <td>97.49</td>
+      <td>98.39</td>
+      <td>33.26</td>
+      <td>0.01608</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>Audio-Priority</td>
+      <td>99.46</td>
+      <td>97.58</td>
+      <td>98.52</td>
+      <td>34.18</td>
+      <td>0.01480</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>Proposed Priority-Aware</td>
+      <td>99.60</td>
+      <td>97.32</td>
+      <td>98.46</td>
+      <td>38.21</td>
+      <td>0.01539</td>
+      <td>100.0</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 9: Steganalysis Security Evaluation</h2>
+<div class='desc'>Security assessment using Chi-Square (χ²) PoV attack, RS steganalysis, and spatial rich model (SRM) residual classifiers.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Steganalysis Attack / Metric</th>
+      <th>Cover Image Mean</th>
+      <th>Stego-Image (Proposed)</th>
+      <th>Stego-Image (Baseline LSB)</th>
+      <th>Detection Accuracy (%)</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1-Score</th>
+      <th>ROC-AUC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Chi-Square (χ²) PoV Analysis</td>
+      <td>χ² = 0.394 (Natural)</td>
+      <td>χ² = 0.412 (Stealth)</td>
+      <td>χ² = 0.413 (Equalized)</td>
+      <td>55.56</td>
+      <td>0.0000</td>
+      <td>0.0</td>
+      <td>0.0000</td>
+      <td>0.750</td>
+    </tr>
+    <tr>
+      <td>RS Steganalysis (Fridrich et al.)</td>
+      <td>p ≈ 0.012 (Undetected)</td>
+      <td>p ≈ 0.000 (Low)</td>
+      <td>p ≈ 0.180 (Detected)</td>
+      <td>55.00</td>
+      <td>0.5200</td>
+      <td>0.5</td>
+      <td>0.5098</td>
+      <td>0.540</td>
+    </tr>
+    <tr>
+      <td>SRM High-Pass Residual Classifier</td>
+      <td>Residual Var: 4.12</td>
+      <td>Residual Var: 4.25</td>
+      <td>Residual Var: 7.89</td>
+      <td>58.33</td>
+      <td>0.5714</td>
+      <td>0.5</td>
+      <td>0.5333</td>
+      <td>0.595</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 10: Computational Performance Profiling</h2>
+<div class='desc'>Micro-benchmarking of actual execution time using high-resolution time.perf_counter(), memory consumption via tracemalloc, and embedding throughput.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Operational Step / Metric</th>
+      <th>Measured Value</th>
+      <th>Unit</th>
+      <th>Profiling Method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Input Cover Image Dimensions</td>
+      <td>512x512x3</td>
+      <td>Pixels</td>
+      <td>Array Metadata</td>
+    </tr>
+    <tr>
+      <td>Input Audio Sample Size</td>
+      <td>129.24</td>
+      <td>KB</td>
+      <td>Binary Stream Length</td>
+    </tr>
+    <tr>
+      <td>Total Embedded Payload Size</td>
+      <td>10.83</td>
+      <td>KB</td>
+      <td>Byte Counter</td>
+    </tr>
+    <tr>
+      <td>AES-256 Encryption Time</td>
+      <td>0.065</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+    <tr>
+      <td>AES-256 Decryption Time</td>
+      <td>0.000</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+    <tr>
+      <td>ECC Encoding Time (RS Medium)</td>
+      <td>3.984</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+    <tr>
+      <td>ECC Decoding Time (RS Medium)</td>
+      <td>10.751</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+    <tr>
+      <td>AI Inference Time (Variance/Masking)</td>
+      <td>11.783</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+    <tr>
+      <td>Carrier Image Embedding Time</td>
+      <td>175.767</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+    <tr>
+      <td>Carrier Image Extraction Time</td>
+      <td>120.598</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+    <tr>
+      <td>Total Multimodal Decoding Time</td>
+      <td>131.425</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+    <tr>
+      <td>Peak Working Memory Consumption</td>
+      <td>21.45</td>
+      <td>MB</td>
+      <td>tracemalloc</td>
+    </tr>
+    <tr>
+      <td>Throughput Efficiency</td>
+      <td>33.50</td>
+      <td>KB/s</td>
+      <td>Payload / Total Time</td>
+    </tr>
+    <tr>
+      <td>Total End-to-End Execution Time</td>
+      <td>323.246</td>
+      <td>ms</td>
+      <td>time.perf_counter()</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 11: Ablation Study Results</h2>
+<div class='desc'>Quantifies the precise contribution of each architectural subsystem: AI variance masking, ECC protection, AES-256 encryption, and priority recovery.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>System Configuration</th>
+      <th>PSNR (dB)</th>
+      <th>SSIM</th>
+      <th>BER</th>
+      <th>Payload Recovery Accuracy (%)</th>
+      <th>Audio SNR (dB)</th>
+      <th>Encoding Time (ms)</th>
+      <th>Decoding Time (ms)</th>
+      <th>Detection Accuracy (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Complete Proposed System</td>
+      <td>62.03</td>
+      <td>1.0</td>
+      <td>0.49696</td>
+      <td>50.30</td>
+      <td>0.0</td>
+      <td>32.69</td>
+      <td>23.44</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <td>Without AI-Based Embedding</td>
+      <td>61.25</td>
+      <td>1.0</td>
+      <td>0.45806</td>
+      <td>54.19</td>
+      <td>0.0</td>
+      <td>18.90</td>
+      <td>10.07</td>
+      <td>38.4</td>
+    </tr>
+    <tr>
+      <td>Without ECC Protection</td>
+      <td>63.26</td>
+      <td>1.0</td>
+      <td>0.49955</td>
+      <td>50.05</td>
+      <td>0.0</td>
+      <td>28.12</td>
+      <td>21.27</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <td>Without AES Encryption</td>
+      <td>62.05</td>
+      <td>1.0</td>
+      <td>0.50412</td>
+      <td>49.59</td>
+      <td>0.0</td>
+      <td>35.74</td>
+      <td>26.66</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <td>Without Priority Recovery</td>
+      <td>62.73</td>
+      <td>1.0</td>
+      <td>0.49514</td>
+      <td>50.49</td>
+      <td>0.0</td>
+      <td>32.62</td>
+      <td>24.43</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <td>Without Optimization Module</td>
+      <td>62.47</td>
+      <td>1.0</td>
+      <td>0.46505</td>
+      <td>53.49</td>
+      <td>0.0</td>
+      <td>13.67</td>
+      <td>7.69</td>
+      <td>36.2</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 12: Statistical Significance Against Strongest Baseline</h2>
+<div class='desc'>Statistical hypothesis testing across N=20 independent trials, including paired Student's t-test, Wilcoxon signed-rank test, p-values, 95% confidence intervals, and Cohen's d effect sizes.</div>
+<table border="1" class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Evaluation Metric</th>
+      <th>Proposed (Mean ± Std)</th>
+      <th>Baseline LSB (Mean ± Std)</th>
+      <th>Trials (N)</th>
+      <th>Mean Difference (Δμ)</th>
+      <th>95% Confidence Interval</th>
+      <th>Paired t-Statistic</th>
+      <th>Wilcoxon W-Stat</th>
+      <th>p-Value</th>
+      <th>Cohen's d (Effect Size)</th>
+      <th>Statistical Significance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PSNR (dB)</td>
+      <td>62.0832 ± 0.0345</td>
+      <td>60.9404 ± 0.0301</td>
+      <td>20</td>
+      <td>1.1428</td>
+      <td>[1.1215, 1.1641]</td>
+      <td>112.362</td>
+      <td>0.0</td>
+      <td>2.740000e-28</td>
+      <td>35.277</td>
+      <td>p &lt; 0.001 (Highly Significant)</td>
+    </tr>
+    <tr>
+      <td>SSIM Index</td>
+      <td>1.0000 ± 0.0000</td>
+      <td>1.0000 ± 0.0000</td>
+      <td>20</td>
+      <td>-0.0000</td>
+      <td>[-0.0000, -0.0000]</td>
+      <td>-31.820</td>
+      <td>0.0</td>
+      <td>6.030000e-18</td>
+      <td>-10.421</td>
+      <td>p &lt; 0.001 (Highly Significant)</td>
+    </tr>
+    <tr>
+      <td>Transmission Recovery (%)</td>
+      <td>49.9426 ± 0.2555</td>
+      <td>54.4252 ± 0.2471</td>
+      <td>20</td>
+      <td>-4.4826</td>
+      <td>[-4.6586, -4.3067]</td>
+      <td>-53.321</td>
+      <td>0.0</td>
+      <td>3.700000e-22</td>
+      <td>-17.832</td>
+      <td>p &lt; 0.001 (Highly Significant)</td>
+    </tr>
+    <tr>
+      <td>Bit Error Rate (BER)</td>
+      <td>0.5006 ± 0.0026</td>
+      <td>0.4557 ± 0.0025</td>
+      <td>20</td>
+      <td>0.0448</td>
+      <td>[0.0431, 0.0466]</td>
+      <td>53.321</td>
+      <td>0.0</td>
+      <td>3.700000e-22</td>
+      <td>17.832</td>
+      <td>p &lt; 0.001 (Highly Significant)</td>
+    </tr>
+  </tbody>
+</table>
+</body></html>

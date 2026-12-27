@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-10-30 21:57:39",
+  "total_duration_sec": 11.38,
+  "tables_generated": [
+    "table_01",
+    "table_02",
+    "table_03",
+    "table_04",
+    "table_05",
+    "table_06",
+    "table_07",
+    "table_08",
+    "table_09",
+    "table_10",
+    "table_11",
+    "table_12"
+  ],
+  "cover_shape": [
+    512,
+    512,
+    3
+  ],
+  "secret_shape": [
+    64,
+    64,
+    3
+  ],
+  "audio_bytes": 132344,
+  "status": "COMPLETED_SUCCESSFULLY"
+}

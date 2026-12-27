@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── Design tokens (compiled by Tailwind v4 into utility classes) ── */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* These become CSS custom properties at :root AND compile into utility classes */
+  --color-brand-bg:           #07090E;
+  --color-brand-panel:        #0D111A;
+  --color-brand-accent:       #06B6D4;
+  --color-brand-accent-hover: #0891B2;
+  --color-brand-border:       rgba(6, 182, 212, 0.15);
+  --color-brand-muted:        rgba(220, 240, 255, 0.45);
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   COLOR GRADING THEMES
+   Tailwind v4 generates bg-brand-bg as:  background-color: var(--color-brand-bg)
+   So overriding --color-brand-* per html[data-theme] works at runtime!
+   ──────────────────────────────────────────────────────────────────── */
+
+/* Minimalist Dark (Linear / Research Benchmark) */
+html,
+html[data-theme="minimal-dark"] {
+  --color-brand-bg:     #111111;
+  --color-brand-panel:  #191919;
+  --color-brand-accent: #38BDF8;
+  --color-brand-accent-hover: #0284C7;
+  --color-brand-border: #303030;
+  --color-brand-muted:  #A3A3A3;
+  --stego-accent-rgb:   56, 189, 248;
+  --stego-glow:         rgba(56, 189, 248, 0.15);
+  --stego-mesh:         none;
+}
+
+/* Minimalist Light (Apple / Academic Paper) */
+html[data-theme="minimal-light"] {
+  --color-brand-bg:     #FFFFFF;
+  --color-brand-panel:  #F7F7F7;
+  --color-brand-accent: #0284C7;
+  --color-brand-accent-hover: #0369A1;
+  --color-brand-border: #E5E5E5;
+  --color-brand-muted:  #737373;
+  --stego-accent-rgb:   2, 132, 199;
+  --stego-glow:         rgba(2, 132, 199, 0.10);
+  --stego-mesh:         none;
+}
+
+/* Midnight Cyan (Classic) */
+html[data-theme="cyan"] {
+  --color-brand-bg:     #07090E;
+  --color-brand-panel:  #0D111A;
+  --color-brand-accent: #06B6D4;
+  --color-brand-accent-hover: #0891B2;
+  --color-brand-border: rgba(6, 182, 212, 0.15);
+  --color-brand-muted:  rgba(220, 240, 255, 0.45);
+  --stego-accent-rgb:   6, 182, 212;
+  --stego-glow:         rgba(6, 182, 212, 0.28);
+  --stego-mesh:
+    radial-gradient(ellipse at 10% 10%, rgba(6, 182, 212, 0.15) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, rgba(14, 165, 233, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(3, 105, 161, 0.06) 0%, transparent 65%);
+}
+
+/* Cyber Matrix — Emerald */
+html[data-theme="emerald"] {
+  --color-brand-bg:     #050B08;
+  --color-brand-panel:  #09150F;
+  --color-brand-accent: #10B981;
+  --color-brand-accent-hover: #059669;
+  --color-brand-border: rgba(16, 185, 129, 0.15);
+  --color-brand-muted:  rgba(200, 255, 220, 0.45);
+  --stego-accent-rgb:   16, 185, 129;
+  --stego-glow:         rgba(16, 185, 129, 0.28);
+  --stego-mesh:
+    radial-gradient(ellipse at 15% 15%, rgba(16, 185, 129, 0.15) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(5, 150, 105, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(4, 120, 87, 0.06) 0%, transparent 65%);
+}
+
+/* Aurora Nebula — Violet */
+html[data-theme="violet"] {
+  --color-brand-bg:     #090712;
+  --color-brand-panel:  #110E20;
+  --color-brand-accent: #A855F7;
+  --color-brand-accent-hover: #9333EA;
+  --color-brand-border: rgba(168, 85, 247, 0.18);
+  --color-brand-muted:  rgba(235, 220, 255, 0.45);
+  --stego-accent-rgb:   168, 85, 247;
+  --stego-glow:         rgba(168, 85, 247, 0.28);
+  --stego-mesh:
+    radial-gradient(ellipse at 20% 15%, rgba(168, 85, 247, 0.16) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(139, 92, 246, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(124, 58, 237, 0.06) 0%, transparent 65%);
+}
+
+/* Obsidian Crimson */
+html[data-theme="crimson"] {
+  --color-brand-bg:     #0D0608;
+  --color-brand-panel:  #170B0E;
+  --color-brand-accent: #F43F5E;
+  --color-brand-accent-hover: #E11D48;
+  --color-brand-border: rgba(244, 63, 94, 0.18);
+  --color-brand-muted:  rgba(255, 220, 225, 0.45);
+  --stego-accent-rgb:   244, 63, 94;
+  --stego-glow:         rgba(244, 63, 94, 0.28);
+  --stego-mesh:
+    radial-gradient(ellipse at 20% 15%, rgba(244, 63, 94, 0.15) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(225, 29, 72, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(190, 18, 60, 0.06) 0%, transparent 65%);
+}
+
+/* Solar Cyberpunk — Amber */
+html[data-theme="amber"] {
+  --color-brand-bg:     #0B0804;
+  --color-brand-panel:  #151006;
+  --color-brand-accent: #F59E0B;
+  --color-brand-accent-hover: #D97706;
+  --color-brand-border: rgba(245, 158, 11, 0.18);
+  --color-brand-muted:  rgba(255, 240, 200, 0.45);
+  --stego-accent-rgb:   245, 158, 11;
+  --stego-glow:         rgba(245, 158, 11, 0.28);
+  --stego-mesh:
+    radial-gradient(ellipse at 15% 20%, rgba(245, 158, 11, 0.15) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(217, 119, 6, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(180, 83, 9, 0.06) 0%, transparent 65%);
+}
+
+/* Stealth Carbon — Monochrome */
+html[data-theme="carbon"] {
+  --color-brand-bg:     #080808;
+  --color-brand-panel:  #101010;
+  --color-brand-accent: #CBD5E1;
+  --color-brand-accent-hover: #94A3B8;
+  --color-brand-border: rgba(255, 255, 255, 0.12);
+  --color-brand-muted:  rgba(255, 255, 255, 0.40);
+  --stego-accent-rgb:   203, 213, 225;
+  --stego-glow:         rgba(255, 255, 255, 0.12);
+  --stego-mesh:
+    radial-gradient(ellipse at 10% 10%, rgba(255, 255, 255, 0.04) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 90%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+}
+
+/* ── Base body styles ──────────────────────────────────────────────── */
+@layer base {
+  body {
+    @apply bg-brand-bg text-[#E0E0E0] font-sans antialiased;
+    transition: background-color 0.4s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-accent);
+    color: #000;
+  }
+}
+
+/* ── Ambient Radial Glow Mesh ─────────────────────────────────────── */
+.ambient-bg-mesh {
+  background: var(--stego-mesh, none);
+  pointer-events: none;
+  will-change: background;
+  transition: background 0.6s ease;
+}
+
+/* ── Scanline CRT Overlay ─────────────────────────────────────────── */
+.scanline {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 1px,
+    rgba(0, 0, 0, 0.14) 1px,
+    rgba(0, 0, 0, 0.14) 2px
+  );
+  pointer-events: none;
+}
+
+/* ── Glass Panel Utility ──────────────────────────────────────────── */
+.glass-panel {
+  @apply bg-brand-panel/80 backdrop-blur-md border border-brand-border;
+}
+
+/* ── Pipeline Node Utilities ──────────────────────────────────────── */
+.pipeline-node {
+  @apply relative pl-6 py-3 border-l border-brand-border transition-all duration-300;
+}
+
+.pipeline-node-active {
+  border-color: var(--color-brand-accent);
+  background-color: rgba(var(--stego-accent-rgb, 6, 182, 212), 0.06);
+}
+
+.pipeline-dot {
+  @apply absolute -left-[4.5px] top-4 w-2 h-2 rounded-full transition-all duration-300;
+  background-color: var(--color-brand-border);
+}
+
+.pipeline-dot-active {
+  background-color: var(--color-brand-accent);
+  box-shadow: 0 0 10px var(--stego-glow);
+}

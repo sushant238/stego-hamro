@@ -1,0 +1,5 @@
+Evaluation Metric,Proposed (Mean ± Std),Baseline LSB (Mean ± Std),Trials (N),Mean Difference (Δμ),95% Confidence Interval,Paired t-Statistic,Wilcoxon W-Stat,p-Value,Cohen's d (Effect Size),Statistical Significance
+PSNR (dB),62.0832 ± 0.0345,60.9404 ± 0.0301,20,1.1428,"[1.1215, 1.1641]",112.362,0.0,2.74e-28,35.277,p < 0.001 (Highly Significant)
+SSIM Index,1.0000 ± 0.0000,1.0000 ± 0.0000,20,-0.0,"[-0.0000, -0.0000]",-31.82,0.0,6.03e-18,-10.421,p < 0.001 (Highly Significant)
+Transmission Recovery (%),49.9426 ± 0.2555,54.4252 ± 0.2471,20,-4.4826,"[-4.6586, -4.3067]",-53.321,0.0,3.70e-22,-17.832,p < 0.001 (Highly Significant)
+Bit Error Rate (BER),0.5006 ± 0.0026,0.4557 ± 0.0025,20,0.0448,"[0.0431, 0.0466]",53.321,0.0,3.70e-22,17.832,p < 0.001 (Highly Significant)
